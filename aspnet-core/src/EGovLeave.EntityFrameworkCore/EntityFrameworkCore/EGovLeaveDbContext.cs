@@ -1,0 +1,17 @@
+﻿using Abp.Zero.EntityFrameworkCore;
+using EGovLeave.Authorization.Roles;
+using EGovLeave.Authorization.Users;
+using EGovLeave.MultiTenancy;
+using Microsoft.EntityFrameworkCore;
+
+namespace EGovLeave.EntityFrameworkCore;
+
+public class EGovLeaveDbContext : AbpZeroDbContext<Tenant, Role, User, EGovLeaveDbContext>
+{
+    /* Define a DbSet for each entity of the application */
+
+    public EGovLeaveDbContext(DbContextOptions<EGovLeaveDbContext> options)
+        : base(options)
+    {
+    }
+}

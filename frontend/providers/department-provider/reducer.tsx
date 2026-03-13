@@ -2,7 +2,10 @@ import { handleActions } from "redux-actions";
 import { INITIAL_STATE, IDepartmentStateContext } from "./context";
 import { DepartmentStateEnums } from "./actions";
 
-export const DepartmentReducer = handleActions<IDepartmentStateContext, IDepartmentStateContext>(
+export const DepartmentReducer = handleActions<
+  IDepartmentStateContext,
+  Partial<IDepartmentStateContext>
+>(
   {
     [DepartmentStateEnums.DEPARTMENT_FETCH_ALL_PENDING]: (state, { payload }) => ({
       ...state,

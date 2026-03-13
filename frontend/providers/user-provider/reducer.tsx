@@ -2,7 +2,10 @@ import { handleActions } from "redux-actions";
 import { INITIAL_STATE, IUserStateContext } from "./context";
 import { UserStateEnums } from "./actions";
 
-export const UserReducer = handleActions<IUserStateContext, IUserStateContext>(
+export const UserReducer = handleActions<
+  IUserStateContext,
+  Partial<IUserStateContext>
+>(
   {
     [UserStateEnums.USER_FETCH_ALL_PENDING]: (state, { payload }) => ({
       ...state,

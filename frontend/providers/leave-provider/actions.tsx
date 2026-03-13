@@ -19,12 +19,12 @@ export enum LeaveStateEnums {
   LEAVE_DELETE_ERROR = "LEAVE_DELETE_ERROR",
 }
 
-export const fetchAllPending = createAction<ILeaveStateContext>(
+export const fetchAllPending = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_FETCH_ALL_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
 export const fetchAllSuccess = createAction<
-  ILeaveStateContext,
+  Partial<ILeaveStateContext>,
   { items: ILeaveRequestItem[]; totalCount: number }
 >(
   LeaveStateEnums.LEAVE_FETCH_ALL_SUCCESS,
@@ -36,59 +36,59 @@ export const fetchAllSuccess = createAction<
     totalCount,
   })
 );
-export const fetchAllError = createAction<ILeaveStateContext>(
+export const fetchAllError = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_FETCH_ALL_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
 
-export const fetchOnePending = createAction<ILeaveStateContext>(
+export const fetchOnePending = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_FETCH_ONE_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
-export const fetchOneSuccess = createAction<ILeaveStateContext, ILeaveRequestItem>(
+export const fetchOneSuccess = createAction<Partial<ILeaveStateContext>, ILeaveRequestItem>(
   LeaveStateEnums.LEAVE_FETCH_ONE_SUCCESS,
   (selected) => ({ isPending: false, isSuccess: true, isError: false, selected })
 );
-export const fetchOneError = createAction<ILeaveStateContext>(
+export const fetchOneError = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_FETCH_ONE_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
 
-export const createPending = createAction<ILeaveStateContext>(
+export const createPending = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_CREATE_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
-export const createSuccess = createAction<ILeaveStateContext, ILeaveRequestItem>(
+export const createSuccess = createAction<Partial<ILeaveStateContext>, ILeaveRequestItem>(
   LeaveStateEnums.LEAVE_CREATE_SUCCESS,
   () => ({ isPending: false, isSuccess: true, isError: false })
 );
-export const createError = createAction<ILeaveStateContext>(
+export const createError = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_CREATE_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
 
-export const updatePending = createAction<ILeaveStateContext>(
+export const updatePending = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_UPDATE_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
-export const updateSuccess = createAction<ILeaveStateContext>(
+export const updateSuccess = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_UPDATE_SUCCESS,
   () => ({ isPending: false, isSuccess: true, isError: false })
 );
-export const updateError = createAction<ILeaveStateContext>(
+export const updateError = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_UPDATE_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
 
-export const deletePending = createAction<ILeaveStateContext>(
+export const deletePending = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_DELETE_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
-export const deleteSuccess = createAction<ILeaveStateContext>(
+export const deleteSuccess = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_DELETE_SUCCESS,
   () => ({ isPending: false, isSuccess: true, isError: false })
 );
-export const deleteError = createAction<ILeaveStateContext>(
+export const deleteError = createAction<Partial<ILeaveStateContext>>(
   LeaveStateEnums.LEAVE_DELETE_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );

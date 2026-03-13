@@ -2,7 +2,10 @@ import { handleActions } from "redux-actions";
 import { INITIAL_STATE, ILeaveStateContext } from "./context";
 import { LeaveStateEnums } from "./actions";
 
-export const LeaveReducer = handleActions<ILeaveStateContext, ILeaveStateContext>(
+export const LeaveReducer = handleActions<
+  ILeaveStateContext,
+  Partial<ILeaveStateContext>
+>(
   {
     [LeaveStateEnums.LEAVE_FETCH_ALL_PENDING]: (state, { payload }) => ({
       ...state,

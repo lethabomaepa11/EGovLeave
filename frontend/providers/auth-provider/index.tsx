@@ -22,6 +22,7 @@ import {
   logoutSuccess,
   logoutError,
 } from "./actions";
+import { AbpAuthHeader } from "@/utils/auth/AbpAuthHeader";
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const instance = getAxiosInstance();
@@ -30,11 +31,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const login = async (userNameOrEmailAddress: string, password: string) => {
     dispatch(loginPending());
     try {
-      const res = await instance.post("/api/TokenAuth/Authenticate", {
-        userNameOrEmailAddress,
-        password,
-        rememberClient: true,
-      });
+      const res = await instance.post(
+        "/api/TokenAuth/Authenticate",
+        {
+          userNameOrEmailAddress,
+          password,
+          rememberClient: true,
+        },
+        AbpAuthHeader(),
+      );
       const { accessToken, expireInSeconds, userId } = res.data.result;
       setAuthToken(accessToken);
       dispatch(loginSuccess({ accessToken, expireInSeconds, userId }));
@@ -46,7 +51,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const register = async (input: IRegisterInput) => {
     dispatch(registerPending());
     try {
-      await instance.post("/api/services/app/Account/Register", input);
+      await instance.post(
+        "/api/services/app/Account/Register",
+        input,
+        AbpAuthHeader(),
+      );
       await login(input.userName, input.password);
     } catch {
       dispatch(registerError());
@@ -74,7 +83,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
 export const useAuthState = () => {
   const context = useContext(AuthStateContext);
-  if (!context) throw new Error("useAuthState must be used within AuthProvider");
+  if (!context)
+    throw new Error("useAuthState must be used within AuthProvider");
   return context;
 };
 

@@ -1,6 +1,9 @@
 ﻿using Abp.Zero.EntityFrameworkCore;
 using EGovLeave.Authorization.Roles;
 using EGovLeave.Authorization.Users;
+using EGovLeave.Departments;
+using EGovLeave.Employees;
+using EGovLeave.Leave;
 using EGovLeave.MultiTenancy;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,4 +17,9 @@ public class EGovLeaveDbContext : AbpZeroDbContext<Tenant, Role, User, EGovLeave
         : base(options)
     {
     }
+
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<Employee> Employees { get; set; }
+    public DbSet<LeaveRequest> LeaveRequests { get; set; }
+
 }

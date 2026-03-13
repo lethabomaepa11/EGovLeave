@@ -2,7 +2,10 @@ import { handleActions } from "redux-actions";
 import { INITIAL_STATE, IEmployeeStateContext } from "./context";
 import { EmployeeStateEnums } from "./actions";
 
-export const EmployeeReducer = handleActions<IEmployeeStateContext, IEmployeeStateContext>(
+export const EmployeeReducer = handleActions<
+  IEmployeeStateContext,
+  Partial<IEmployeeStateContext>
+>(
   {
     [EmployeeStateEnums.EMPLOYEE_FETCH_ALL_PENDING]: (state, { payload }) => ({
       ...state,

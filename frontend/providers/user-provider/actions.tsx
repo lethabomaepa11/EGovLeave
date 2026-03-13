@@ -10,12 +10,12 @@ export enum UserStateEnums {
   USER_FETCH_ONE_ERROR = "USER_FETCH_ONE_ERROR",
 }
 
-export const fetchAllPending = createAction<IUserStateContext>(
+export const fetchAllPending = createAction<Partial<IUserStateContext>>(
   UserStateEnums.USER_FETCH_ALL_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
 export const fetchAllSuccess = createAction<
-  IUserStateContext,
+  Partial<IUserStateContext>,
   { items: IUserItem[]; totalCount: number }
 >(
   UserStateEnums.USER_FETCH_ALL_SUCCESS,
@@ -27,20 +27,20 @@ export const fetchAllSuccess = createAction<
     totalCount,
   })
 );
-export const fetchAllError = createAction<IUserStateContext>(
+export const fetchAllError = createAction<Partial<IUserStateContext>>(
   UserStateEnums.USER_FETCH_ALL_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
 
-export const fetchOnePending = createAction<IUserStateContext>(
+export const fetchOnePending = createAction<Partial<IUserStateContext>>(
   UserStateEnums.USER_FETCH_ONE_PENDING,
   () => ({ isPending: true, isSuccess: false, isError: false })
 );
-export const fetchOneSuccess = createAction<IUserStateContext, IUserItem>(
+export const fetchOneSuccess = createAction<Partial<IUserStateContext>, IUserItem>(
   UserStateEnums.USER_FETCH_ONE_SUCCESS,
   (selected) => ({ isPending: false, isSuccess: true, isError: false, selected })
 );
-export const fetchOneError = createAction<IUserStateContext>(
+export const fetchOneError = createAction<Partial<IUserStateContext>>(
   UserStateEnums.USER_FETCH_ONE_ERROR,
   () => ({ isPending: false, isSuccess: false, isError: true })
 );
